@@ -7,11 +7,11 @@ import androidx.annotation.Nullable;
 
 public class DbHelper extends SQLiteOpenHelper {
 
-    private static final String DATABASE_NAME = "task_manager";
+    private static final String DATABASE_NAME = "tasks_manager";
     private static final int DATABASE_VERSION = 1;
     private final String CREATE_TABLE_TASKS = "CREATE TABLE tasks (" +
             "id INTEGER PRIMARY KEY AUTOINCREMENT," +
-            "taks TEXT);";
+            "task TEXT);";
 
     public DbHelper(@Nullable Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
