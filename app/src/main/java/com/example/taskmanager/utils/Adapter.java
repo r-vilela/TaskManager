@@ -1,4 +1,4 @@
-package com.example.taskmanager.ui;
+package com.example.taskmanager.utils;
 
 import android.content.ContentValues;
 import android.view.LayoutInflater;
@@ -58,6 +58,31 @@ public class Adapter extends RecyclerView.Adapter<Adapter.MyViewHolder>{
             super(itemView);
 
             txtTask = itemView.findViewById(R.id.txtTask);
+
+            itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if( listener != null){
+                        int position = getAbsoluteAdapterPosition();
+                        if(position != RecyclerView.NO_POSITION){
+                            listener.onItemClick((position));
+                        }
+                    }
+                }
+            });
+            itemView.setOnLongClickListener(new View.OnLongClickListener() {
+                @Override
+                public boolean onLongClick(View v) {
+                    if( listener != null){
+                        int position = getAbsoluteAdapterPosition();
+                        if(position != RecyclerView.NO_POSITION){
+                            listener.onItemLongClick((position));
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+            });
         }
     }
 }
